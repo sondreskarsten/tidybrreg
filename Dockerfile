@@ -29,14 +29,16 @@ COPY DESCRIPTION .
 COPY tidybrregpanel/DESCRIPTION ./tidybrregpanel/DESCRIPTION
 COPY tidybrregmcp/DESCRIPTION ./tidybrregmcp/DESCRIPTION
 
-# Install ALL dependencies (Imports + Suggests) of all three packages,
-# except the in-repo ones, which are installed from source below
+# Resolve external dependencies only. The core is local, so remove it from
+# the cached manifests before pak resolves the companions. COPY below
+# restores the original manifests before installation and version checks.
 RUN Rscript -e '\
-  deps <- function(p) { d <- pak::pkg_deps(paste0("deps::", p), dependencies = TRUE); d$ref[d$type %in% c("cran", "standard")] }; \
   pak::local_install_deps(".", dependencies = TRUE); \
-  pkgs <- unique(c(deps("tidybrregpanel"), deps("tidybrregmcp"))); \
-  pkgs <- setdiff(pkgs, c("tidybrreg", "tidybrregpanel", "tidybrregmcp")); \
-  if (length(pkgs)) pak::pkg_install(pkgs)'
+  pak::pkg_install("desc"); \
+  for (pkg in c("tidybrregpanel", "tidybrregmcp")) { \
+    desc::desc_del_dep("tidybrreg", file = file.path(pkg, "DESCRIPTION")); \
+    pak::local_install_deps(pkg, dependencies = TRUE) \
+  }'
 
 # Install CI tooling
 RUN Rscript -e 'pak::pkg_install(c("rcmdcheck", "covr"))'
