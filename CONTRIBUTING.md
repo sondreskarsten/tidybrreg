@@ -42,8 +42,10 @@ documents every argument. Analytics go in tidybrregpanel.
     mocked with `local_brreg_responses()` from
     `tests/testthat/helper-mock.R`; the offline suite never reaches
     BRREG or SSB.
-5.  Run `devtools::check()` — must pass with 0 errors and 0 warnings.
-    For tidybrreg also run `R CMD check --as-cran` on the built tarball.
+5.  Run
+    [`devtools::check()`](https://devtools.r-lib.org/reference/check.html)
+    — must pass with 0 errors and 0 warnings. For tidybrreg also run
+    `R CMD check --as-cran` on the built tarball.
 6.  Update `NEWS.md` with a bullet under the development version.
     tidybrregmcp’s, tidybrregpanel’s and tidybrreg-mcp-node’s versions
     must equal tidybrreg’s; a `v*` tag on main publishes the npm package
