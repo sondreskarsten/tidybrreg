@@ -5,7 +5,10 @@ on:
     branches: [main]
     paths:
       - 'Dockerfile'
+      - '.dockerignore'
       - 'DESCRIPTION'
+      - 'tidybrregpanel/DESCRIPTION'
+      - 'tidybrregmcp/DESCRIPTION'
       - '.github/workflows/docker-image.yaml'
   schedule:
     - cron: '17 6 * * 1'    # Weekly Monday 06:17 UTC
