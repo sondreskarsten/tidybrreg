@@ -9,14 +9,14 @@
 Source:
 [`DESCRIPTION`](https://github.com/sondreskarsten/tidybrreg/blob/main/DESCRIPTION)
 
-Skarsten S (2026). *tidybrreg: Tidy Access to Norway's Business Registry
+Skarsten S (2027). *tidybrreg: Tidy Access to Norway's Business Registry
 ('Enhetsregisteret')*. R package version 0.6.0,
 <https://sondreskarsten.github.io/tidybrreg/>.
 
     @Manual{,
       title = {tidybrreg: Tidy Access to Norway's Business Registry ('Enhetsregisteret')},
       author = {Sondre Skarsten},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.6.0},
       url = {https://sondreskarsten.github.io/tidybrreg/},
     }
