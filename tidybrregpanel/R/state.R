@@ -38,8 +38,9 @@ read_state <- function(type, use_cache = TRUE) {
   }
   path <- file.path(state_dir(), paste0(type, ".parquet"))
   if (!file.exists(path)) return(NULL)
+  if (exists(cache_key, envir = .brregEnv, inherits = FALSE)) rm(list = cache_key, envir = .brregEnv)
   df <- read_parquet_safe(path)
-  assign(cache_key, df, envir = .brregEnv)
+  if (use_cache) assign(cache_key, df, envir = .brregEnv)
   df
 }
 
